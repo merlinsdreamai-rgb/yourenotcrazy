@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Not Crazy</title>
+  <meta name="description" content="You're not crazy. You're not alone. You're not stuck. The first app for narcissistic abuse survivors — everything you need for less than a dollar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0b10;
+      --surface: #16121e;
+      --text: #f2ede8;
+      --muted: #6b6373;
+      --soft: #b8a8c8;
+      --accent: #c9a0dc;
+      --accent-warm: #e8a87c;
+      --accent-glow: rgba(201, 160, 220, 0.10);
+      --line: rgba(255,255,255,0.06);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 700px;
+      background: radial-gradient(ellipse, rgba(201, 160, 220, 0.07) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Nav */
+    nav {
+      padding: 2.5rem 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--soft);
+      opacity: 0.7;
+    }
+
+    .nav-pill {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(201, 160, 220, 0.25);
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 6rem 0 4rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.1s forwards;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      opacity: 0.8;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 1.75rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--soft);
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 2.75rem;
+    }
+
+    /* Money line */
+    .money-line {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+      border-left: 2px solid rgba(201, 160, 220, 0.3);
+      padding-left: 1rem;
+      margin-bottom: 3rem;
+      line-height: 1.6;
+    }
+
+    /* Waitlist form */
+    .waitlist {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .waitlist input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      padding: 0.9rem 1.25rem;
+      border-radius: 100px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .waitlist input::placeholder { color: var(--muted); }
+    .waitlist input:focus { border-color: rgba(201, 160, 220, 0.4); }
+
+    .waitlist button {
+      background: var(--accent);
+      color: #0d0b10;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      padding: 0.9rem 1.75rem;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .waitlist button:hover {
+      background: #d4b0e8;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(201, 160, 220, 0.25);
+    }
+
+    .waitlist-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5rem;
+    }
+
+    /* Divider */
+    .divider { height: 1px; background: var(--line); }
+
+    /* Features */
+    .features {
+      padding: 5rem 0;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3rem;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 1rem;
+      align-items: start;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.6s forwards;
+    }
+
+    .feature:first-child { border-top: 1px solid var(--line); }
+    .feature:nth-child(1) { animation-delay: 0.05s; }
+    .feature:nth-child(2) { animation-delay: 0.15s; }
+    .feature:nth-child(3) { animation-delay: 0.25s; }
+    .feature:nth-child(4) { animation-delay: 0.35s; }
+    .feature:nth-child(5) { animation-delay: 0.45s; }
+    .feature:nth-child(6) { animation-delay: 0.55s; }
+
+    .feature-icon {
+      font-size: 1.1rem;
+      padding-top: 0.15rem;
+      opacity: 0.9;
+    }
+
+    .feature-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Exit feature highlight */
+    .feature.exit .feature-name { color: var(--accent-warm); }
+
+    /* Pricing */
+    .pricing {
+      padding: 5rem 0;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.3s forwards;
+    }
+
+    .pricing-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1.5rem;
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .pricing-tagline {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .pricing-tagline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .pricing-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    .pricing-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d0b10;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #d4b0e8;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(201, 160, 220, 0.25);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--soft);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: 0.9rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 100px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(201, 160, 220, 0.3);
+      color: var(--text);
+    }
+
+    .weapon-note {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-name {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-tagline {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 4rem 0 3rem; }
+      h1 { font-size: 2.2rem; }
+      .pricing-box { padding: 2rem 1.5rem; }
+      .pricing-buttons { flex-direction: column; align-items: stretch; text-align: center; }
+      footer { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <nav>
+      <span class="nav-name">yourenotcrazy.app</span>
+      <span class="nav-pill">Coming soon</span>
+    </nav>
+
+    <section class="hero">
+      <p class="eyebrow">For narcissistic abuse survivors</p>
+
+      <h1>You're not crazy.<br>You're not alone.<br><em>You're not stuck.</em></h1>
+
+      <p class="hero-sub">
+        Everything you need to understand what happened — and start healing.
+        The best voices, the clearest explainers, a community that gets it.
+        For less than a cup of coffee.
+      </p>
+
+      <p class="money-line">
+        We know your abuser uses money as a weapon.<br>
+        This app doesn't.
+      </p>
+
+      <form class="waitlist" onsubmit="handleSubmit(event)">
+        <input type="email" id="email-input" placeholder="your@email.com" autocomplete="email" required />
+        <button type="submit">Join the waitlist</button>
+      </form>
+      <p class="waitlist-note" id="waitlist-note">Be first to know when we launch. No spam, ever.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="features">
+      <p class="section-label">What's inside</p>
+
+      <div class="feature-list">
+
+        <div class="feature">
+          <span class="feature-icon">📚</span>
+          <div>
+            <p class="feature-name">The Library</p>
+            <p class="feature-desc">Dr. Ramani, Patrick Teahan, Dr. Les Carter — curated and organized so you're not drowning in an algorithm.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">💬</span>
+          <div>
+            <p class="feature-name">Community Pulse</p>
+            <p class="feature-desc">The most helpful posts from survivor communities, surfaced and organized. You are not the only one.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">🔍</span>
+          <div>
+            <p class="feature-name">Name What Happened</p>
+            <p class="feature-desc">Plain-language explainers for gaslighting, love bombing, DARVO, and more. Finally, words for it.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">🪞</span>
+          <div>
+            <p class="feature-name">Am I Crazy?</p>
+            <p class="feature-desc">A survivor-based self-assessment. Not a diagnosis — a mirror. You'll know within minutes.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">📈</span>
+          <div>
+            <p class="feature-name">Daily Check-In</p>
+            <p class="feature-desc">Track your clarity over time. Healing isn't linear, but watching the trend changes everything.</p>
+          </div>
+        </div>
+
+        <div class="feature exit">
+          <span class="feature-icon">🚪</span>
+          <div>
+            <p class="feature-name">Quick Exit</p>
+            <p class="feature-desc">One tap disguises the app if someone's watching. Because safety comes first.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="pricing">
+      <div class="pricing-box">
+        <h2 class="pricing-tagline">Everything, for <em>under a dollar.</em></h2>
+        <p class="pricing-sub">
+          $0.99/month — cancel anytime<br>or $0.99 one-time, yours forever.
+        </p>
+        <div class="pricing-buttons">
+          <a href="#email-input" class="btn-primary" onclick="document.getElementById('email-input').focus(); return false;">Join the waitlist</a>
+          <a href="#" class="btn-secondary">Learn more</a>
+        </div>
+        <p class="weapon-note">We know your abuser uses money as a weapon. This app doesn't.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <footer>
+      <span class="footer-name">yourenotcrazy.app</span>
+      <span class="footer-tagline">You're not crazy. You're not alone. You're not stuck.</span>
+    </footer>
+
+  </div>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('email-input').value;
+      const note = document.getElementById('waitlist-note');
+      // TODO: wire to email capture (ConvertKit / Mailchimp / Supabase)
+      note.textContent = '✓ You\'re on the list. We\'ll be in touch.';
+      note.style.color = '#c9a0dc';
+      document.getElementById('email-input').value = '';
+      document.querySelector('.waitlist button').disabled = true;
+      document.querySelector('.waitlist button').textContent = 'You\'re in';
+    }
+  </script>
+
+</body>
+</html>
